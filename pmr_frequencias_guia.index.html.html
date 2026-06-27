@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>As 7 Frequências — Guia Prático PMR</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --bg: #0A0A0F;
+    --bg-card: #111118;
+    --bg-card2: #16161F;
+    --text: #F0EDE6;
+    --text-dim: #8A8499;
+    --freq1: #4A5568;
+    --freq2: #7B3FA0;
+    --freq3: #2E7D50;
+    --freq4: #B05A1A;
+    --freq5: #1A5FA0;
+    --freq6: #9A6B1A;
+    --freq7: #8B1A1A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(180deg, #000 0%, #0A0A0F 100%);
+    padding: 36px 20px 28px;
+    text-align: center;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .header-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 5vw, 42px);
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1.15;
+    letter-spacing: 1px;
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+  }
+  .header h1 span { color: var(--text); }
+  .header p {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    background: #0D0D14;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: none;
+    padding: 13px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* CONTENT PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* SECTION WRAPPER */
+  .section {
+    padding: 24px 16px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* FREQUENCIES GRID */
+  .freq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+    padding: 20px 16px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .freq-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .freq-card:active { transform: scale(0.98); }
+  .freq-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--freq-color);
+    border-radius: 16px 16px 0 0;
+  }
+
+  .freq-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .freq-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    background: rgba(255,255,255,0.05);
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .freq-badge {
+    display: flex;
+    flex-direction: column;
+  }
+  .freq-num {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .freq-name {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--freq-color);
+    line-height: 1.2;
+  }
+
+  .freq-question {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+    font-style: italic;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    border-left: 2px solid var(--freq-color);
+  }
+  .freq-question strong {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--freq-color);
+    margin-bottom: 4px;
+    font-style: normal;
+  }
+
+  .freq-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .freq-col h4 {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .freq-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .freq-col ul li {
+    font-size: 11px;
+    color: var(--text-dim);
+    padding-left: 12px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .freq-col ul li::before {
+    content: '·';
+    position: absolute;
+    left: 2px;
+    color: var(--freq-color);
+    font-size: 16px;
+    line-height: 1;
+    top: -1px;
+  }
+
+  /* STEPS */
+  .steps-intro {
+    padding: 20px 16px 10px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .steps-intro p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .steps-intro p strong { color: var(--gold); }
+
+  .step-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    margin: 12px 16px;
+    max-width: 648px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--bg-card2);
+  }
+  .step-num {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold) 0%, #8A6020 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: #000;
+    flex-shrink: 0;
+  }
+  .step-title-block { flex: 1; }
+  .step-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .step-chevron {
+    font-size: 18px;
+    color: var(--text-dim);
+    transition: transform 0.25s;
+  }
+  .step-card.open .step-chevron { transform: rotate(180deg); }
+
+  .step-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .step-card.open .step-body { display: block; }
+
+  .step-emoji-row {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0 14px;
+    flex-wrap: wrap;
+  }
+  .step-emoji-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--text-dim);
+    flex: 1;
+    min-width: 120px;
+  }
+  .step-emoji-item .em { font-size: 20px; }
+
+  .step-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+  }
+  .step-desc strong { color: var(--text); }
+
+  .tip-box {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .tip-box .tip-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .script-box {
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+    font-style: italic;
+  }
+  .script-box .script-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-style: normal;
+  }
+
+  /* ANCHOR VISUAL */
+  .anchor-visual {
+    display: flex;
+    gap: 12px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+  .anchor-pos {
+    flex: 1;
+    min-width: 120px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .anchor-pos .a-icon { font-size: 28px; margin-bottom: 6px; }
+  .anchor-pos .a-label { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; }
+  .anchor-pos .a-name { font-size: 12px; font-weight: 600; color: var(--text); margin-top: 2px; }
+  .anchor-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    color: var(--gold);
+    padding-top: 20px;
+  }
+
+  /* NEURAL TRAIL */
+  .neural-visual {
+    margin: 16px 0;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .neural-visual .nv-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .neural-bars {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-end;
+    height: 70px;
+    margin-bottom: 8px;
+  }
+  .neural-bar-group { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .neural-bar {
+    width: 40px;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.5s;
+  }
+  .bar-old { height: 60px; background: linear-gradient(180deg, #4A5568, #2D3748); }
+  .bar-new { height: 20px; background: linear-gradient(180deg, var(--gold), #8A6020); }
+  .bar-old-after { height: 30px; background: linear-gradient(180deg, #4A5568, #2D3748); opacity: 0.5; }
+  .bar-new-after { height: 55px; background: linear-gradient(180deg, var(--gold), #8A6020); }
+  .neural-bar-group .bl { font-size: 10px; color: var(--text-dim); text-align: center; line-height: 1.3; }
+  .neural-arrow { font-size: 28px; color: var(--gold); line-height: 1; padding-bottom: 20px; }
+
+  /* NLP CONCEPT */
+  .concept-box {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+  .concept-item {
+    flex: 1;
+    min-width: 140px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .concept-item .ci-icon { font-size: 26px; margin-bottom: 8px; }
+  .concept-item .ci-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .concept-item .ci-desc { font-size: 11px; color: var(--text-dim); line-height: 1.4; }
+
+  /* FLOWMAP */
+  .flow-map {
+    padding: 16px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .flow-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .flow-line-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 40px;
+  }
+  .flow-dot {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--bg-card2);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .flow-connector {
+    width: 2px;
+    flex: 1;
+    min-height: 24px;
+    background: linear-gradient(180deg, var(--gold), rgba(201,168,76,0.1));
+    margin: 4px 0;
+  }
+  .flow-content {
+    flex: 1;
+    padding-bottom: 20px;
+  }
+  .flow-content h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    margin-top: 8px;
+  }
+  .flow-content p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .flow-content .fc-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-bottom: 5px;
+  }
+
+  /* BOTTOM NAV (mobile) */
+  .bottom-hint {
+    text-align: center;
+    padding: 30px 16px;
+    color: var(--text-dim);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Responsive */
+  @media (min-width: 600px) {
+    .freq-grid { grid-template-columns: repeat(2, 1fr); }
+    .step-card { margin: 12px 0; }
+    .section, .freq-grid, .flow-map, .steps-intro {
+      padding-left: 0; padding-right: 0;
+    }
+    .section-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .freq-cols { grid-template-columns: 1fr; }
+    .anchor-visual { flex-direction: column; }
+    .anchor-arrow { transform: rotate(90deg); align-self: center; padding-top: 0; }
+    .neural-bars { height: auto; flex-direction: column; align-items: center; }
+    .neural-bar { width: 80px; height: 18px !important; border-radius: 6px; }
+    .bar-old-after, .bar-new-after { height: 18px !important; }
+    .neural-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">PMR · Marcos</div>
+  <h1><span>As</span> 7 Frequências <span>do</span><br>Relacionamento</h1>
+  <p>Da Sobrevivência ao Amor · Guia Prático</p>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" data-panel="p1">🗺️ Frequências</div>
+  <div class="tab" data-panel="p2">📋 Passo a Passo</div>
+  <div class="tab" data-panel="p3">🧠 Como Funciona</div>
+  <div class="tab" data-panel="p4">🔄 Fluxo Completo</div>
+</div>
+
+<!-- PANEL 1: FREQUENCIES -->
+<div class="panel active" id="p1">
+  <div class="freq-grid">
+
+    <div class="freq-card" style="--freq-color: var(--freq1)">
+      <div class="freq-card-header">
+        <div class="freq-icon">🛡️</div>
+        <div class="freq-badge">
+          <span class="freq-num">Frequência 1</span>
+          <span class="freq-name">Isolamento</span>
+        </div>
+      </div>
+      <div class="freq-question"><strong>Pergunta predominante</strong>"Como eu me protejo?"</div>
+      <div class="freq-cols">
+        <div class="freq-col"><h4>Mentalidade</h4><ul><li>Medo</li><li>Defesa</li><li>Autoproteção</li><li>Desconfiança</li></ul></div>
+        <div class="freq-col"><h4>Comportamento</h4><ul><li>Se afasta emocionalmente</li><li>Evita vulnerabilidade</li><li>Guarda sentimentos</li><li>Prefere enfrentar sozinho</li></ul></div>
+      </div>
+    </div>
+
+    <div class="freq-card" style="--freq-color: var(--freq2)">
+      <div class="freq-card-header">
+        <div class="freq-icon">🔗</div>
+        <div class="freq-badge">
+          <span class="freq-num">Frequência 2</span>
+          <span class="freq-name">Dependência</span>
+        </div>
+      </div>
+      <div class="freq-question"><strong>Pergunta predominante</strong>"Quem pode preencher o que me falta?"</div>
+      <div class="freq-cols">
+        <div class="freq-col"><h4>Mentalidade</h4><ul><li>Carência</li><li>Necessidade de aprovação</li><li>Validação externa</li></ul></div>
+        <div class="freq-col"><h4>Comportamento</h4><ul><li>Busca aceitação</li><li>Medo de rejeição</li><li>Apego excessivo</li><li>Coloca felicidade nos outros</li></ul></div>
+      </div>
+    </div>
+
+    <div class="freq-card" style="--freq-color: var(--freq3)">
+      <div class="freq-card-header">
+        <div class="freq-icon">🤝</div>
+        <div class="freq-badge">
+          <span class="freq-num">Frequência 3</span>
+          <span class="freq-name">Respeito</span>
+        </div>
+      </div>
+      <div class="freq-question"><strong>Pergunta predominante</strong>"Como posso conviver melhor com o outro?"</div>
+      <div class="freq-cols">
+        <div class="freq-col"><h4>Mentalidade</h4><ul><li>Reconhecimento</li><li>Consideração</li><li>Limites saudáveis</li></ul></div>
+        <div class="freq-col"><h4>Comportamento</h4><ul><li>Aprende a ouvir</li><li>Respeita diferenças</li><li>Maturidade emocional</li><li>Menos conflitos</li></ul></div>
+      </div>
+    </div>
+
+    <div class="freq-card" style="--freq-color: var(--freq4)">
+      <div class="freq-card-header">
+        <div class="freq-icon">💛</div>
+        <div class="freq-badge">
+          <span class="freq-num">Frequência 4</span>
+          <span class="freq-name">Responsabilidade<br>Relacional</span>
+        </div>
+      </div>
+      <div class="freq-question"><strong>Pergunta predominante</strong>"O que depende de mim para melhorar esse relacionamento?"</div>
+      <div class="freq-cols">
+        <div class="freq-col"><h4>Mentalidade</h4><ul><li>Autoresponsabilidade</li><li>Humildade</li><li>Consciência</li></ul></div>
+        <div class="freq-col"><h4>Comportamento</h4><ul><li>Para de culpar</li><li>Assume seus erros</li><li>Busca reconciliação</li><li>Inteligência emocional</li></ul></div>
+      </div>
+    </div>
+
+    <div class="freq-card" style="--freq-color: var(--freq5)">
+      <div class="freq-card-header">
+        <div class="freq-icon">✅</div>
+        <div class="freq-badge">
+          <span class="freq-num">Frequência 5</span>
+          <span class="freq-name">Confiança</span>
+        </div>
+      </div>
+      <div class="freq-question"><strong>Pergunta predominante</strong>"Como podemos caminhar juntos?"</div>
+      <div class="freq-cols">
+        <div class="freq-col"><h4>Mentalidade</h4><ul><li>Segurança emocional</li><li>Transparência</li><li>Integridade</li></ul></div>
+        <div class="freq-col"><h4>Comportamento</h4><ul><li>Compartilha vulnerabilidades</li><li>Cumpre o que promete</li><li>Constrói credibilidade</li><li>Fortalece conexões</li></ul></div>
+      </div>
+    </div>
+
+    <div class="freq-card" style="--freq-color: var(--freq6)">
+      <div class="freq-card-header">
+        <div class="freq-icon">👥</div>
+        <div class="freq-badge">
+          <span class="freq-num">Frequência 6</span>
+          <span class="freq-name">Aliança</span>
+        </div>
+      </div>
+      <div class="freq-question"><strong>Pergunta predominante</strong>"O que podemos construir juntos?"</div>
+      <div class="freq-cols">
+        <div class="freq-col"><h4>Mentalidade</h4><ul><li>Cooperação</li><li>União</li><li>Propósito compartilhado</li></ul></div>
+        <div class="freq-col"><h4>Comportamento</h4><ul><li>Trabalha em conjunto</li><li>Constrói parcerias duradouras</li><li>Desenvolve líderes</li><li>Multiplica resultados</li></ul></div>
+      </div>
+    </div>
+
+    <div class="freq-card" style="--freq-color: var(--freq7)">
+      <div class="freq-card-header">
+        <div class="freq-icon">🌳</div>
+        <div class="freq-badge">
+          <span class="freq-num">Frequência 7</span>
+          <span class="freq-name">Amor e Legado</span>
+        </div>
+      </div>
+      <div class="freq-question"><strong>Pergunta predominante</strong>"O que permanecerá através de nós?"</div>
+      <div class="freq-cols">
+        <div class="freq-col"><h4>Mentalidade</h4><ul><li>Serviço</li><li>Generosidade</li><li>Propósito</li><li>Transcendência</li></ul></div>
+        <div class="freq-col"><h4>Comportamento</h4><ul><li>Investe em pessoas</li><li>Forma famílias fortes</li><li>Desenvolve líderes</li><li>Constrói cultura duradoura</li></ul></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="bottom-hint">Relacionamentos em alta frequência transformam vidas</div>
+</div>
+
+<!-- PANEL 2: STEP BY STEP -->
+<div class="panel" id="p2">
+  <div style="max-width:680px;margin:0 auto;padding:0 16px;">
+
+  <div class="steps-intro">
+    <p>Esta é a técnica de <strong>PNL (Programação Neurolinguística)</strong> ensinada na palestra. Faça em dupla. Cada pessoa gasta cerca de <strong>10–12 minutos</strong>. Depois troca.</p>
+  </div>
+
+  <!-- STEP 0 -->
+  <div class="step-card open" id="s0">
+    <div class="step-header" onclick="toggleStep('s0')">
+      <div class="step-num">0</div>
+      <div class="step-title-block">
+        <div class="step-label">Preparação</div>
+        <div class="step-title">Escolha os Lugares</div>
+      </div>
+      <div class="step-chevron">▾</div>
+    </div>
+    <div class="step-body">
+      <div class="anchor-visual">
+        <div class="anchor-pos">
+          <div class="a-icon">🪑</div>
+          <div class="a-label">Lugar A</div>
+          <div class="a-name">Frequência Atual</div>
+        </div>
+        <div class="anchor-arrow">→</div>
+        <div class="anchor-pos">
+          <div class="a-icon">🌟</div>
+          <div class="a-label">Lugar B</div>
+          <div class="a-name">Frequência Nova</div>
+        </div>
+      </div>
+      <p class="step-desc">Defina <strong>dois lugares físicos diferentes</strong> — duas cadeiras, dois pontos no chão. Um para a frequência atual, outro para a nova. Isso cria uma <strong>âncora espacial</strong>: o corpo aprende que cada lugar tem um estado emocional diferente.</p>
+      <div class="tip-box">
+        <div class="tip-label">⚠️ Importante</div>
+        Nunca use o mesmo lugar para as duas frequências. A âncora física é parte essencial da técnica.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step-card" id="s1">
+    <div class="step-header" onclick="toggleStep('s1')">
+      <div class="step-num">1</div>
+      <div class="step-title-block">
+        <div class="step-label">Mapeamento</div>
+        <div class="step-title">Onde Você Está & Para Onde Quer Ir?</div>
+      </div>
+      <div class="step-chevron">▾</div>
+    </div>
+    <div class="step-body">
+      <div class="step-emoji-row">
+        <div class="step-emoji-item"><span class="em">📍</span> Frequência atual</div>
+        <div class="step-emoji-item"><span class="em">🎯</span> Frequência alvo</div>
+      </div>
+      <p class="step-desc">Pergunte ao parceiro em qual das <strong>7 frequências</strong> ele se encontra hoje e para qual quer ir.</p>
+      <div class="script-box">
+        <div class="script-label">💬 Script</div>
+        "Em qual frequência você se encontra hoje?"<br><br>
+        "Para qual frequência você gostaria de ir?"
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💡 Dica</div>
+        Não precisa ir pra frequência seguinte. Pode pular! Ex: da 2 direto pra 4 ou 5.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card" id="s2">
+    <div class="step-header" onclick="toggleStep('s2')">
+      <div class="step-num">2</div>
+      <div class="step-title-block">
+        <div class="step-label">Ancoragem</div>
+        <div class="step-title">Sente a Frequência Atual</div>
+      </div>
+      <div class="step-chevron">▾</div>
+    </div>
+    <div class="step-body">
+      <div class="step-emoji-row">
+        <div class="step-emoji-item"><span class="em">🪑</span> Lugar A</div>
+        <div class="step-emoji-item"><span class="em">😶‍🌫️</span> Fechar olhos</div>
+        <div class="step-emoji-item"><span class="em">🌊</span> Sentir a emoção</div>
+      </div>
+      <p class="step-desc">Peça para a pessoa <strong>sentar no Lugar A</strong> e fechar os olhos. Ela vai reviver mentalmente um momento em que sente fortemente essa frequência. Quando sentir o estado claramente, dá um sinal com a cabeça.</p>
+      <div class="script-box">
+        <div class="script-label">💬 Script</div>
+        "Fecha os olhos, respira fundo... Volta para um momento em que você sente essa frequência com força. Pode ser em casa, no trabalho, sozinho. Quando estiver sentindo, me dá um sinal com a cabeça."
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">🔁 Repetição</div>
+        Repita esse passo <strong>3 vezes</strong> para fixar bem a âncora do estado atual.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-card" id="s3">
+    <div class="step-header" onclick="toggleStep('s3')">
+      <div class="step-num">3</div>
+      <div class="step-title-block">
+        <div class="step-label">Recurso</div>
+        <div class="step-title">Encontra a Memória de Recurso</div>
+      </div>
+      <div class="step-chevron">▾</div>
+    </div>
+    <div class="step-body">
+      <p class="step-desc">Mude a pessoa para o <strong>Lugar B</strong>. Agora pergunte sobre um momento em que ela já experimentou o comportamento/estado da frequência desejada — <strong>em qualquer contexto da vida</strong>.</p>
+      <div class="concept-box">
+        <div class="concept-item">
+          <div class="ci-icon">🚴</div>
+          <div class="ci-title">Qualquer contexto</div>
+          <div class="ci-desc">Pode ser andar de bicicleta, ganhar prêmio, abrir empresa, segurar o filho...</div>
+        </div>
+        <div class="concept-item">
+          <div class="ci-icon">✨</div>
+          <div class="ci-title">O estado é o mesmo</div>
+          <div class="ci-desc">Vamos transferir esse estado para os relacionamentos depois</div>
+        </div>
+      </div>
+      <div class="script-box">
+        <div class="script-label">💬 Script por Frequência</div>
+        🎯 <strong>Freq 3 (Respeito):</strong> "Qual momento você conseguiu se relacionar bem com alguém?"<br><br>
+        🎯 <strong>Freq 4 (Responsabilidade):</strong> "Qual momento você se relacionou bem e fez a sua parte?"<br><br>
+        🎯 <strong>Freq 5 (Confiança):</strong> "Qual momento você se sentiu muito confiante?" (em qualquer área!)<br><br>
+        🎯 <strong>Freq 6 (Aliança):</strong> "Qual momento você construiu algo junto com alguém?"<br><br>
+        🎯 <strong>Freq 7 (Legado):</strong> "Qual momento você se sentiu servindo e deixando algo para outros?"
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">⚠️ Atenção</div>
+        Escolha apenas memórias <strong>boas do começo ao fim</strong>. Se a pessoa diz "quase consegui" ou "mas deu errado no final", escolha outra memória.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-card" id="s4">
+    <div class="step-header" onclick="toggleStep('s4')">
+      <div class="step-num">4</div>
+      <div class="step-title-block">
+        <div class="step-label">Amplificação</div>
+        <div class="step-title">Vive a Nova Frequência</div>
+      </div>
+      <div class="step-chevron">▾</div>
+    </div>
+    <div class="step-body">
+      <div class="step-emoji-row">
+        <div class="step-emoji-item"><span class="em">🎬</span> Revive a memória</div>
+        <div class="step-emoji-item"><span class="em">🔊</span> Adiciona som</div>
+        <div class="step-emoji-item"><span class="em">🎭</span> Ajusta corpo</div>
+      </div>
+      <p class="step-desc">Ainda no <strong>Lugar B</strong>, peça para fechar os olhos e <strong>reviver ao máximo</strong> aquela memória de recurso. Quando estiver no ápice da emoção, dá o sinal.</p>
+      <div class="script-box">
+        <div class="script-label">💬 Script</div>
+        "Fecha os olhos. Revive esse momento. Coloca som nessa cena. Sente o que você vê, o que ouve... Ajusta o seu corpo para combinar com essa frequência. Quando estiver no ápice, sentindo demais essa sensação, me dá um sinal com a cabeça."
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-card" id="s5">
+    <div class="step-header" onclick="toggleStep('s5')">
+      <div class="step-num">5</div>
+      <div class="step-title-block">
+        <div class="step-label">Projeção</div>
+        <div class="step-title">Assiste o Filme do Futuro</div>
+      </div>
+      <div class="step-chevron">▾</div>
+    </div>
+    <div class="step-body">
+      <div class="step-emoji-row">
+        <div class="step-emoji-item"><span class="em">🎥</span> Tela mental</div>
+        <div class="step-emoji-item"><span class="em">🔮</span> Futuro</div>
+        <div class="step-emoji-item"><span class="em">😊</span> Novo eu</div>
+      </div>
+      <p class="step-desc">Com a pessoa ainda na emoção do ápice, peça que ela <strong>projete essa frequência nos relacionamentos</strong> — como seria sua rotina, seus comportamentos, sua vida com essa nova frequência instalada.</p>
+      <div class="script-box">
+        <div class="script-label">💬 Script</div>
+        "Agora imagina uma tela de cinema na sua frente. Você tá assistindo um filme do seu futuro. Você com essa nova frequência nos seus relacionamentos. Como você acorda? Como você se comporta? Como você trata as pessoas? Observe tudo... É bom?"
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">🧠 Por que funciona?</div>
+        A mente não diferencia imaginação de realidade. Ao viver isso vividamente, o cérebro começa a criar a trilha neural do novo comportamento.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step-card" id="s6">
+    <div class="step-header" onclick="toggleStep('s6')">
+      <div class="step-num">6</div>
+      <div class="step-title-block">
+        <div class="step-label">Instalação</div>
+        <div class="step-title">Trilha Neural Instalada!</div>
+      </div>
+      <div class="step-chevron">▾</div>
+    </div>
+    <div class="step-body">
+      <div class="neural-visual">
+        <div class="nv-title">Antes → Depois</div>
+        <div class="neural-bars">
+          <div class="neural-bar-group">
+            <div class="neural-bar bar-old"></div>
+            <div class="bl">Trilha<br>antiga<br>(profunda)</div>
+          </div>
+          <div class="neural-bar-group">
+            <div class="neural-bar bar-new"></div>
+            <div class="bl">Trilha<br>nova<br>(instalada)</div>
+          </div>
+          <div class="neural-arrow">→</div>
+          <div class="neural-bar-group">
+            <div class="neural-bar bar-old-after"></div>
+            <div class="bl">Trilha<br>antiga<br>(enfraquece)</div>
+          </div>
+          <div class="neural-bar-group">
+            <div class="neural-bar bar-new-after"></div>
+            <div class="bl">Trilha<br>nova<br>(aprofunda)</div>
+          </div>
+        </div>
+      </div>
+      <p class="step-desc">A trilha neural foi instalada. Agora é a <strong>permanência</strong> que aprofunda ela. Cada vez que você praticar o comportamento da nova frequência, a trilha fica mais forte e a antiga mais fraca.</p>
+      <div class="tip-box">
+        <div class="tip-label">🔑 A Chave</div>
+        <strong>"Permanência define frequência."</strong> Não é o evento que muda a pessoa — é a repetição do novo comportamento até virar automático.
+      </div>
+    </div>
+  </div>
+
+  </div>
+  <div class="bottom-hint">PNL não é pra quem tá mal ficar bem — é pra quem tá bem ir além</div>
+</div>
+
+<!-- PANEL 3: HOW IT WORKS -->
+<div class="panel" id="p3">
+  <div class="section" style="padding-top:20px;">
+
+    <div style="margin-bottom:20px;">
+      <div style="font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;">O que é PNL nesse contexto</div>
+      <p style="font-size:14px;line-height:1.7;color:var(--text-dim);">Programação Neurolinguística é a técnica de <strong style="color:var(--text)">aproveitar um comportamento/estado que já existe em algum contexto</strong> e transferir esse estado para um contexto onde você ainda não consegue acessar naturalmente.</p>
+    </div>
+
+    <div class="concept-box" style="margin-bottom:20px;">
+      <div class="concept-item">
+        <div class="ci-icon">🧠</div>
+        <div class="ci-title">Trilha Neural</div>
+        <div class="ci-desc">Um caminho no cérebro formado por padrões repetidos de pensamento e comportamento</div>
+      </div>
+      <div class="concept-item">
+        <div class="ci-icon">⚓</div>
+        <div class="ci-title">Âncora</div>
+        <div class="ci-desc">Um gatilho (lugar, som, gesto) que ativa automaticamente um estado emocional</div>
+      </div>
+      <div class="concept-item">
+        <div class="ci-icon">🎬</div>
+        <div class="ci-title">Visualização</div>
+        <div class="ci-desc">A mente não diferencia imaginação de realidade — o que é vividamente imaginado cria trilhas neurais reais</div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg-card);border-radius:14px;padding:18px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.06);">
+      <div style="font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">Exemplo prático</div>
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;">
+        <div style="font-size:22px;flex-shrink:0;">🏊</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;">Contexto que você TEM</div>
+          <div style="font-size:12px;color:var(--text-dim);">Você nada e fica completamente calmo e focado</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;padding:8px 0;">
+        <div style="font-size:18px;flex-shrink:0;color:var(--gold);">↓</div>
+        <div style="font-size:12px;color:var(--gold);font-style:italic;">PNL: transfere o ESTADO (calma + foco)</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;">
+        <div style="font-size:22px;flex-shrink:0;">🤝</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;">Contexto onde você QUER</div>
+          <div style="font-size:12px;color:var(--text-dim);">Negociações, conflitos, conversas difíceis — agora com esse mesmo estado de calma</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg-card);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.06);">
+      <div style="font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">O experimento do limão</div>
+      <p style="font-size:13px;line-height:1.7;color:var(--text-dim);">Na palestra, Marcos pediu para todos imaginarem uma feira, pegar um limão e espremer na boca. A maioria sentiu salivação — mesmo sem nenhum limão real. Isso prova que <strong style="color:var(--text)">a imaginação vívida ativa as mesmas regiões cerebrais que a experiência real</strong>. Da mesma forma, maratonistas que apenas imaginam correr ativam as mesmas partes do cérebro que ao correr de verdade.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- PANEL 4: FULL FLOW -->
+<div class="panel" id="p4">
+  <div class="flow-map">
+
+    <div style="font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;">Fluxo completo da atividade em dupla</div>
+
+    <div class="flow-item">
+      <div class="flow-line-wrap">
+        <div class="flow-dot">👋</div>
+        <div class="flow-connector"></div>
+      </div>
+      <div class="flow-content">
+        <div class="fc-tag">Início</div>
+        <h3>Forme uma dupla</h3>
+        <p>Escolha alguém que "pelo menos pareça legal" 😄. Defina quem começa como guia e quem é o participante.</p>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-line-wrap">
+        <div class="flow-dot">🗺️</div>
+        <div class="flow-connector"></div>
+      </div>
+      <div class="flow-content">
+        <div class="fc-tag">Passo 1</div>
+        <h3>Mapeie as frequências</h3>
+        <p>Onde você está hoje? Para onde quer ir? Defina os dois pontos.</p>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-line-wrap">
+        <div class="flow-dot">🪑</div>
+        <div class="flow-connector"></div>
+      </div>
+      <div class="flow-content">
+        <div class="fc-tag">Passo 2</div>
+        <h3>Sente a frequência atual (Lugar A)</h3>
+        <p>Feche os olhos e reviva a sensação da frequência atual. Repita 3 vezes para ancorar.</p>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-line-wrap">
+        <div class="flow-dot">🌟</div>
+        <div class="flow-connector"></div>
+      </div>
+      <div class="flow-content">
+        <div class="fc-tag">Passo 3</div>
+        <h3>Muda para o Lugar B</h3>
+        <p>Fisicamente sente em outro lugar. O guia pergunta: "Qual momento da sua vida você sentiu [estado da nova frequência]?"</p>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-line-wrap">
+        <div class="flow-dot">💫</div>
+        <div class="flow-connector"></div>
+      </div>
+      <div class="flow-content">
+        <div class="fc-tag">Passo 4</div>
+        <h3>Revive no ápice</h3>
+        <p>Adiciona som, imagem, corpo. Quando atingir o pico da emoção, dá o sinal. Repita 3 vezes.</p>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-line-wrap">
+        <div class="flow-dot">🎬</div>
+        <div class="flow-connector"></div>
+      </div>
+      <div class="flow-content">
+        <div class="fc-tag">Passo 5</div>
+        <h3>Projeta no futuro</h3>
+        <p>Com a emoção no ápice, projeta como será sua nova rotina, seus novos comportamentos nos relacionamentos.</p>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-line-wrap">
+        <div class="flow-dot">🔄</div>
+        <div class="flow-connector"></div>
+      </div>
+      <div class="flow-content">
+        <div class="fc-tag">Troca</div>
+        <h3>Inverte os papéis</h3>
+        <p>Agora quem era guia vira participante e vice-versa. Mesmo processo, ~10-12 min cada.</p>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-line-wrap">
+        <div class="flow-dot">🗝️</div>
+      </div>
+      <div class="flow-content">
+        <div class="fc-tag">Para casa</div>
+        <h3>Permanência é a chave</h3>
+        <p>A trilha foi instalada. Agora cada ação na nova frequência aprofunda o caminho. <strong>Permanência define frequência.</strong></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Tab navigation
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.panel).classList.add('active');
+      window.scrollTo(0, 0);
+    });
+  });
+
+  // Accordion steps
+  function toggleStep(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
